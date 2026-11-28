@@ -1,0 +1,7 @@
+{
+  "name": "Prof. Dr. Md. Shahidullah Sikder Best Dermatologist & Venereologist in Dhaka",
+  "description": "A modern, professional medical website for a senior dermatologist, featuring bilingual support and comprehensive patient services in Dhaka.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
