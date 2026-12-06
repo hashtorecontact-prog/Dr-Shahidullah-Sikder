@@ -7,6 +7,8 @@ interface DoctorImageProps {
   className?: string;
   aspectClass?: string;
   priority?: boolean;
+  width?: number;
+  height?: number;
 }
 
 export const DoctorImage: React.FC<DoctorImageProps> = ({
@@ -15,10 +17,13 @@ export const DoctorImage: React.FC<DoctorImageProps> = ({
   className = '',
   aspectClass = '',
   priority = false,
+  width,
+  height,
 }) => {
+  const size = priority ? 'w1400' : 'w1000';
   const sources = [
-    `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`,
-    `https://lh3.googleusercontent.com/d/${driveId}=w1600`,
+    `https://drive.google.com/thumbnail?id=${driveId}&sz=${size}`,
+    `https://lh3.googleusercontent.com/d/${driveId}=${size}`,
     `https://drive.google.com/uc?export=view&id=${driveId}`,
   ];
 
@@ -52,9 +57,12 @@ export const DoctorImage: React.FC<DoctorImageProps> = ({
     <img
       src={sources[sourceIndex]}
       alt={alt}
+      width={width}
+      height={height}
       referrerPolicy="no-referrer"
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
+      fetchPriority={priority ? 'high' : 'auto'}
       onError={handleError}
       className={`${aspectClass} ${className}`}
     />

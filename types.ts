@@ -10,12 +10,21 @@ export interface Service {
   icon: string;
 }
 
+export interface MedicalReference {
+  title: string;
+  source: string;
+  url: string;
+}
+
 export interface JournalArticle {
   id: string;
+  slug: string;
   title: string;
   bnTitle: string;
   date: string;
   bnDate: string;
+  datePublished: string;
+  dateModified: string;
   readTime: string;
   bnReadTime: string;
   excerpt: string;
@@ -24,6 +33,11 @@ export interface JournalArticle {
   bnContent: string[];
   category: string;
   bnCategory: string;
+  author: string;
+  bnAuthor: string;
+  medicalReviewer: string;
+  bnMedicalReviewer: string;
+  references: MedicalReference[];
 }
 
 export interface ChamberLocation {

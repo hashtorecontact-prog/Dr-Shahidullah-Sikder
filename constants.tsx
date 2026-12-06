@@ -9,6 +9,8 @@ export const DOCTOR_IMAGES = {
   chamber: '1jhtYAHFGvrZ2bZHxgtrJ3H3XMvzDFQLN',
 } as const;
 
+export const SITE_URL = 'https://drshahidullah.online';
+
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61584334001536';
 
 export const CHAMBERS: ChamberLocation[] = [
@@ -228,21 +230,37 @@ export const SERVICES: Service[] = [
     category: 'Cosmetology',
     icon: 'Scissors',
   },
+  {
+    id: '21',
+    title: 'Venereology & Genital Dermatology',
+    bnTitle: 'যৌনরোগ ও জেনিটাল ডার্মাটোলজি চিকিৎসা',
+    description: 'Confidential, evidence-based clinical diagnosis and treatment for sexually transmitted infections and genital skin conditions.',
+    bnDescription: 'যৌনবাহিত রোগ এবং জেনিটাল ত্বকের সমস্যার গোপনীয়তা রক্ষা করে নির্ভুল ও প্রমাণ-ভিত্তিক চিকিৎসা সেবা।',
+    category: 'Acute',
+    icon: 'ShieldAlert',
+  },
 ];
 
 export const ARTICLES: JournalArticle[] = [
   {
     id: 'a1',
+    slug: 'modern-approaches-to-chronic-psoriasis',
     title: 'Modern Approaches to Chronic Psoriasis',
     bnTitle: 'দীর্ঘস্থায়ী সোরিয়াসিসের আধুনিক চিকিৎসা পদ্ধতি',
     date: 'Oct 15, 2023',
     bnDate: '১৫ অক্টোবর, ২০২৩',
+    datePublished: '2023-10-15',
+    dateModified: '2026-12-06',
     readTime: '5 min read',
     bnReadTime: '৫ মিনিট পাঠ',
     excerpt: 'Exploring targeted systemic therapies and patient-centered protocols for sustained psoriasis remission in South Asia.',
     bnExcerpt: 'দীর্ঘস্থায়ী সোরিয়াসিস নিয়ন্ত্রণে আধুনিক থেরাপি এবং রোগী-বান্ধব চিকিৎসা পদ্ধতির বিস্তারিত আলোচনা।',
     category: 'Research',
     bnCategory: 'গবেষণা',
+    author: 'Prof. Dr. Md. Shahidullah Sikder, MBBS, DCM, MD, FRCP (Glasgow, UK)',
+    bnAuthor: 'অধ্যাপক ড. মো. শহীদুল্লাহ সিকদার, এমবিবিএস, ডিসিএম, এমডি, এফআরসিপি (গ্লাসগো, যুক্তরাজ্য)',
+    medicalReviewer: 'Clinically reviewed by Prof. Dr. Md. Shahidullah Sikder, Senior Dermatologist & Venereologist',
+    bnMedicalReviewer: 'চিকিৎসা পর্যালোচনা: অধ্যাপক ড. মো. শহীদুল্লাহ সিকদার, সিনিয়র চর্ম ও যৌনরোগ বিশেষজ্ঞ',
     content: [
       'Psoriasis is a chronic immune-mediated inflammatory condition that extends well beyond the surface of the skin, affecting quality of life and systemic wellbeing.',
       'In clinical practice across Bangladesh, early diagnostic differentiation and consistent maintenance therapy significantly reduce severe flare-ups. Prof. Dr. Md. Shahidullah Sikder emphasizes individualized treatment regimens combining topical barrier restoration with modern systemic options when clinically indicated.',
@@ -253,19 +271,38 @@ export const ARTICLES: JournalArticle[] = [
       'বাংলাদেশের প্রেক্ষাপটে সঠিক সময়ে রোগ নির্ণয় এবং নিয়মিত চিকিৎসা গ্রহণ করলে সোরিয়াসিসের তীব্রতা অনেকটাই কমিয়ে আনা সম্ভব। অধ্যাপক ড. মো. শহীদুল্লাহ সিকদার প্রতিটি রোগীর ত্বকের ধরন অনুযায়ী সমন্বিত চিকিৎসা প্রোটোকল অনুসরণ করেন।',
       'সঠিক ময়েশ্চারাইজার ব্যবহার, মানসিক চাপ নিয়ন্ত্রণ এবং চিকিৎসকের পরামর্শ অনুযায়ী নিয়মিত ফলোআপ দীর্ঘমেয়াদী সুস্থতার মূল চাবিকাঠি।'
     ],
+    references: [
+      {
+        title: 'Psoriasis: Clinical Overview, Diagnosis & Management',
+        source: 'American Academy of Dermatology (AAD)',
+        url: 'https://www.aad.org/public/diseases/psoriasis',
+      },
+      {
+        title: 'Psoriasis Patient Information Leaflet',
+        source: 'British Association of Dermatologists (BAD)',
+        url: 'https://www.bad.org.uk/pils/psoriasis/',
+      },
+    ],
   },
   {
     id: 'a2',
+    slug: 'preventive-dermatology-in-tropical-climates',
     title: 'Preventive Dermatology in Tropical Climates',
     bnTitle: 'গ্রীষ্মমন্ডলীয় জলবায়ুতে প্রতিরোধমূলক চর্মরোগ বিজ্ঞান',
     date: 'Dec 02, 2023',
     bnDate: '০২ ডিসেম্বর, ২০২৩',
+    datePublished: '2023-12-02',
+    dateModified: '2026-12-06',
     readTime: '4 min read',
     bnReadTime: '৪ মিনিট পাঠ',
     excerpt: 'How high humidity, heat, and UV exposure influence fungal infections and skin barrier health in Dhaka.',
     bnExcerpt: 'বাংলাদেশের উষ্ণ ও আর্দ্র আবহাওয়ায় ছত্রাক সংক্রমণ এবং ত্বকের সুরক্ষা নিয়ে প্রয়োজনীয় চিকিৎসা পরামর্শ।',
     category: 'Clinical Insights',
     bnCategory: 'ক্লিনিকাল বিশ্লেষণ',
+    author: 'Prof. Dr. Md. Shahidullah Sikder, MBBS, DCM, MD, FRCP (Glasgow, UK)',
+    bnAuthor: 'অধ্যাপক ড. মো. শহীদুল্লাহ সিকদার, এমবিবিএস, ডিসিএম, এমডি, এফআরসিপি (গ্লাসগো, যুক্তরাজ্য)',
+    medicalReviewer: 'Clinically reviewed by Prof. Dr. Md. Shahidullah Sikder, Senior Dermatologist & Venereologist',
+    bnMedicalReviewer: 'চিকিৎসা পর্যালোচনা: অধ্যাপক ড. মো. শহীদুল্লাহ সিকদার, সিনিয়র চর্ম ও যৌনরোগ বিশেষজ্ঞ',
     content: [
       'Dhaka’s warm, humid climate creates favorable conditions for superficial fungal infections, miliaria, and UV-induced pigmentation disorders.',
       'A common challenge observed in clinical consultations is the premature use of over-the-counter steroid creams, which temporarily mask redness while worsening underlying fungal infections.',
@@ -276,19 +313,38 @@ export const ARTICLES: JournalArticle[] = [
       'চিকিৎসা ক্ষেত্রে প্রায়ই দেখা যায়, অনেকেই চিকিৎসকের পরামর্শ ছাড়া স্টেরয়েডযুক্ত মলম ব্যবহার করেন, যা সাময়িকভাবে আরাম দিলেও পরবর্তীতে ছত্রাক সংক্রমণ আরও জটিল করে তোলে।',
       'সুস্থ ত্বকের জন্য সুতির আরামদায়ক পোশাক পরিধান, রোদ থেকে সুরক্ষা এবং যেকোনো চর্মরোগের শুরুতেই বিশেষজ্ঞ চিকিৎসকের পরামর্শ নেওয়া অত্যন্ত জরুরি।'
     ],
+    references: [
+      {
+        title: 'Fungal Infections of the Skin: Prevention & Care',
+        source: 'British Association of Dermatologists (BAD)',
+        url: 'https://www.bad.org.uk/pils/fungal-infections-of-the-skin/',
+      },
+      {
+        title: 'Global Skin Health & Tropical Skin Diseases',
+        source: 'World Health Organization (WHO)',
+        url: 'https://www.who.int/health-topics/skin-diseases',
+      },
+    ],
   },
   {
     id: 'a3',
+    slug: 'managing-adult-acne-comprehensive-guide',
     title: 'Managing Adult Acne: A Comprehensive Guide',
     bnTitle: 'প্রাপ্তবয়স্কদের ব্রণ ব্যবস্থাপনা: একটি পূর্ণাঙ্গ নির্দেশিকা',
     date: 'Feb 10, 2024',
     bnDate: '১০ ফেব্রুয়ারি, ২০২৪',
+    datePublished: '2024-02-10',
+    dateModified: '2026-12-06',
     readTime: '6 min read',
     bnReadTime: '৬ মিনিট পাঠ',
     excerpt: 'Understanding hormonal triggers, non-comedogenic routines, and scar-prevention strategies for lasting skin clarity.',
     bnExcerpt: 'হরমোনজনিত ব্রণের কারণ এবং ত্বকে দাগ না রেখে স্থায়ীভাবে ব্রণ নিয়ন্ত্রণের বৈজ্ঞানিক উপায়।',
     category: 'Patient Guide',
     bnCategory: 'রোগী নির্দেশিকা',
+    author: 'Prof. Dr. Md. Shahidullah Sikder, MBBS, DCM, MD, FRCP (Glasgow, UK)',
+    bnAuthor: 'অধ্যাপক ড. মো. শহীদুল্লাহ সিকদার, এমবিবিএস, ডিসিএম, এমডি, এফআরসিপি (গ্লাসগো, যুক্তরাজ্য)',
+    medicalReviewer: 'Clinically reviewed by Prof. Dr. Md. Shahidullah Sikder, Senior Dermatologist & Cosmetologist',
+    bnMedicalReviewer: 'চিকিৎসা পর্যালোচনা: অধ্যাপক ড. মো. শহীদুল্লাহ সিকদার, সিনিয়র চর্ম ও কসমেটোলজি বিশেষজ্ঞ',
     content: [
       'Adult acne requires a distinct diagnostic approach compared to adolescent breakouts, as hormonal fluctuations, lifestyle factors, and skin sensitivity play larger roles.',
       'Early dermatologist-guided intervention prevents deep inflammatory nodules from leaving permanent post-acne scarring.',
@@ -298,6 +354,18 @@ export const ARTICLES: JournalArticle[] = [
       'প্রাপ্তবয়স্কদের ব্রণের ধরন ও কারণ কিশোর বয়সের ব্রণের চেয়ে কিছুটা আলাদা। এক্ষেত্রে হরমোনের পরিবর্তন, মানসিক চাপ ও জীবনযাত্রার প্রভাব বেশি থাকে।',
       'ব্রণ খুঁটাখুঁটি না করে শুরু থেকেই বিশেষজ্ঞ চিকিৎসকের তত্ত্বাবধানে চিকিৎসা নিলে মুখে স্থায়ী গর্ত বা কালো দাগ পড়া প্রতিরোধ করা যায়।',
       'ত্বকের ধরন বুঝে সঠিক ফেসওয়াশ ও চিকিৎসকের নির্ধারিত ওষুধ ব্যবহার করলে দীর্ঘমেয়াদী পরিষ্কার ও সুস্থ ত্বক পাওয়া সম্ভব।'
+    ],
+    references: [
+      {
+        title: 'Acne: Diagnosis, Treatment & Scar Prevention',
+        source: 'American Academy of Dermatology (AAD)',
+        url: 'https://www.aad.org/public/diseases/acne',
+      },
+      {
+        title: 'Acne Vulgaris: Management Guideline (NG198)',
+        source: 'National Institute for Health and Care Excellence (NICE)',
+        url: 'https://www.nice.org.uk/guidance/ng198',
+      },
     ],
   },
 ];

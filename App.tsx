@@ -1,5 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { HashRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Link,
+  useLocation,
+  useNavigate,
+  useParams,
+} from 'react-router-dom';
 import {
   Menu,
   X,
@@ -8,6 +16,7 @@ import {
   MapPin,
   Facebook,
   ArrowRight,
+  ArrowLeft,
   ChevronRight,
   Users,
   Calendar,
@@ -24,6 +33,7 @@ import {
   Quote,
   AlertCircle,
   Award,
+  ExternalLink,
 } from 'lucide-react';
 import {
   MotionConfig,
@@ -34,7 +44,7 @@ import {
   animate,
 } from 'motion/react';
 
-import { Language, JournalArticle } from './types';
+import { Language } from './types';
 import {
   SERVICES,
   ARTICLES,
@@ -235,9 +245,9 @@ const Footer = ({ lang, setLang }: { lang: Language; setLang: (l: Language) => v
   <footer className={`bg-slate-950 text-slate-400 pt-16 pb-10 border-t border-slate-900 ${lang === 'BN' ? 'lang-bn' : ''}`}>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
       <div className="space-y-4">
-        <h3 className="text-white font-bold text-lg tracking-tight">
+        <h2 className="text-white font-bold text-lg tracking-tight">
           Prof. Dr. Md. Shahidullah Sikder
-        </h3>
+        </h2>
         <p className="text-sm leading-relaxed text-slate-400">
           {lang === 'EN'
             ? 'Providing internationally acclaimed dermatological, venereological, and medical cosmetology care across Bangladesh and beyond, with special emphasis on preventive skin health.'
@@ -258,9 +268,9 @@ const Footer = ({ lang, setLang }: { lang: Language; setLang: (l: Language) => v
       </div>
 
       <div>
-        <h4 className="text-slate-200 font-semibold mb-5 text-sm">
+        <h3 className="text-slate-200 font-semibold mb-5 text-sm">
           {lang === 'EN' ? 'Navigation' : 'দ্রুত লিঙ্ক'}
-        </h4>
+        </h3>
         <ul className="space-y-2.5 text-sm">
           {[
             { en: 'Home', bn: 'হোম', path: '/' },
@@ -279,9 +289,9 @@ const Footer = ({ lang, setLang }: { lang: Language; setLang: (l: Language) => v
       </div>
 
       <div>
-        <h4 className="text-slate-200 font-semibold mb-5 text-sm">
+        <h3 className="text-slate-200 font-semibold mb-5 text-sm">
           {lang === 'EN' ? 'Clinical Focus' : 'চিকিৎসা সেবাসমূহ'}
-        </h4>
+        </h3>
         <ul className="space-y-2.5 text-sm">
           <li>{lang === 'EN' ? 'Acne & Laser Scar Care' : 'ব্রণ ও লেজার স্কার চিকিৎসা'}</li>
           <li>{lang === 'EN' ? 'Psoriasis & Eczema Care' : 'সোরিয়াসিস ও একজিমা ব্যবস্থাপনা'}</li>
@@ -292,9 +302,9 @@ const Footer = ({ lang, setLang }: { lang: Language; setLang: (l: Language) => v
       </div>
 
       <div className="space-y-4">
-        <h4 className="text-slate-200 font-semibold mb-5 text-sm">
+        <h3 className="text-slate-200 font-semibold mb-5 text-sm">
           {lang === 'EN' ? 'Chambers & Language' : 'চেম্বার ও ভাষা'}
-        </h4>
+        </h3>
         <div className="space-y-2 text-xs text-slate-400 tabular-nums">
           <p>
             <span className="text-slate-200 font-medium">Lab Science Diagnostic:</span>{' '}
@@ -410,6 +420,44 @@ const FAQSection = ({ lang }: { lang: Language }) => {
   );
 };
 
+// --- Breadcrumb Navigation ---
+
+const Breadcrumb = ({
+  items,
+  lang,
+}: {
+  items: { label: string; to?: string }[];
+  lang: Language;
+}) => (
+  <nav aria-label="Breadcrumb" className="mb-5 sm:mb-6">
+    <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500">
+      <li>
+        <Link to="/" className="hover:text-emerald-800 transition-colors">
+          {lang === 'EN' ? 'Home' : 'হোম'}
+        </Link>
+      </li>
+      {items.map((item, idx) => (
+        <React.Fragment key={idx}>
+          <li aria-hidden="true" className="text-slate-400">
+            <ChevronRight size={13} />
+          </li>
+          <li>
+            {item.to ? (
+              <Link to={item.to} className="hover:text-emerald-800 transition-colors">
+                {item.label}
+              </Link>
+            ) : (
+              <span className="text-slate-800 font-semibold" aria-current="page">
+                {item.label}
+              </span>
+            )}
+          </li>
+        </React.Fragment>
+      ))}
+    </ol>
+  </nav>
+);
+
 // --- Pages ---
 
 const Home = ({ lang }: { lang: Language }) => {
@@ -479,8 +527,10 @@ const Home = ({ lang }: { lang: Language }) => {
               <div className="w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 bg-slate-100 shadow-sm h-[240px] sm:h-[360px] lg:h-auto lg:min-h-[460px]">
                 <DoctorImage
                   driveId={DOCTOR_IMAGES.heroBanner}
-                  alt="Prof. Dr. Md. Shahidullah Sikder - Best Dermatologist, Venereologist & Cosmetologist in Dhaka, Bangladesh"
+                  alt="Prof. Dr. Md. Shahidullah Sikder - Senior Dermatologist, Venereologist & Cosmetologist in Dhaka, Bangladesh"
                   priority
+                  width={1200}
+                  height={800}
                   className="w-full h-full object-cover object-center"
                 />
               </div>
@@ -536,7 +586,9 @@ const Home = ({ lang }: { lang: Language }) => {
               <div className="w-full rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm aspect-[4/5] lg:aspect-auto">
                 <DoctorImage
                   driveId={DOCTOR_IMAGES.portraitPrimary}
-                  alt="Prof. Dr. Md. Shahidullah Sikder Portrait"
+                  alt="Prof. Dr. Md. Shahidullah Sikder, Senior Dermatologist, Venereologist and Cosmetologist in Dhaka"
+                  width={800}
+                  height={1000}
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -698,7 +750,9 @@ const Home = ({ lang }: { lang: Language }) => {
           <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200 min-h-[280px] sm:min-h-[380px] flex items-center">
             <DoctorImage
               driveId={DOCTOR_IMAGES.editorialBanner}
-              alt="Prof. Dr. Md. Shahidullah Sikder Clinical Practice Banner"
+              alt="Prof. Dr. Md. Shahidullah Sikder Clinical Dermatology Consultation Banner in Dhanmondi, Dhaka"
+              width={1400}
+              height={700}
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/92 via-emerald-950/78 to-emerald-950/35" />
@@ -746,8 +800,10 @@ const About = ({ lang }: { lang: Language }) => {
   return (
     <div className={`pt-24 md:pt-28 pb-20 sm:pb-24 bg-white ${lang === 'BN' ? 'lang-bn' : ''}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-20">
-        {/* Biography Top Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+        <div>
+          <Breadcrumb items={[{ label: lang === 'EN' ? 'About' : 'পরিচিতি' }]} lang={lang} />
+          {/* Biography Top Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -816,7 +872,7 @@ const About = ({ lang }: { lang: Language }) => {
               </div>
             </div>
 
-            <div className="pt-1">
+            <div className="pt-1 flex flex-wrap items-center gap-4">
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 bg-emerald-900 text-white font-semibold rounded-xl hover:bg-emerald-800 transition-colors text-xs sm:text-base whitespace-nowrap"
@@ -824,8 +880,16 @@ const About = ({ lang }: { lang: Language }) => {
                 <span>{lang === 'EN' ? 'Schedule Appointment' : 'অ্যাপয়েন্টমেন্ট নিন'}</span>
                 <ArrowRight size={17} />
               </Link>
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-900 hover:text-emerald-700 transition-colors"
+              >
+                <span>{lang === 'EN' ? 'View Clinical Services' : 'চিকিৎসা সেবাসমূহ দেখুন'}</span>
+                <ChevronRight size={15} />
+              </Link>
             </div>
           </motion.div>
+          </div>
         </div>
 
         {/* Landscape Clinical Showcase */}
@@ -833,7 +897,9 @@ const About = ({ lang }: { lang: Language }) => {
           <div className="lg:col-span-7 h-56 sm:h-96 lg:h-[420px]">
             <DoctorImage
               driveId={DOCTOR_IMAGES.landscape}
-              alt="Prof. Dr. Md. Shahidullah Sikder Clinical Dermatology Consultation"
+              alt="Prof. Dr. Md. Shahidullah Sikder Clinical Dermatology and Cosmetology Consultation"
+              width={1200}
+              height={800}
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -946,12 +1012,15 @@ const Services = ({ lang }: { lang: Language }) => {
   return (
     <div className={`pt-24 md:pt-28 pb-20 sm:pb-24 bg-white min-h-screen ${lang === 'BN' ? 'lang-bn' : ''}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumb items={[{ label: lang === 'EN' ? 'Services' : 'সেবাসমূহ' }]} lang={lang} />
         <div className="max-w-3xl mb-8 sm:mb-12 space-y-3 sm:space-y-4">
           <div className="text-xs sm:text-sm font-semibold text-emerald-800">
             {lang === 'EN' ? 'Clinical & Aesthetic Services' : 'চর্মরোগ ও কসমেটোলজি সেবাসমূহ'}
           </div>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-            {lang === 'EN' ? 'Dermatology & Cosmetology Scope' : 'চর্মরোগ ও কসমেটোলজি চিকিৎসার ক্ষেত্র'}
+            {lang === 'EN'
+              ? 'Dermatology, Venereology & Cosmetology Services'
+              : 'চর্মরোগ, যৌনরোগ ও কসমেটোলজি চিকিৎসার ক্ষেত্র'}
           </h1>
           <p className="text-sm sm:text-lg text-slate-600 leading-relaxed">
             {lang === 'EN'
@@ -1051,21 +1120,10 @@ const Services = ({ lang }: { lang: Language }) => {
 };
 
 const Journals = ({ lang }: { lang: Language }) => {
-  const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(null);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveArticle(null);
-    };
-    if (activeArticle) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeArticle]);
-
   return (
     <div className={`pt-24 md:pt-28 pb-20 sm:pb-24 bg-slate-50 min-h-screen ${lang === 'BN' ? 'lang-bn' : ''}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumb items={[{ label: lang === 'EN' ? 'Medical Journals' : 'মেডিকেল জার্নাল' }]} lang={lang} />
         <div className="max-w-3xl mb-10 sm:mb-14 space-y-3 sm:space-y-4">
           <div className="text-xs sm:text-sm font-semibold text-emerald-800">
             {lang === 'EN' ? 'Publications & Insights' : 'প্রকাশনা ও গবেষণা'}
@@ -1075,8 +1133,8 @@ const Journals = ({ lang }: { lang: Language }) => {
           </h1>
           <p className="text-sm sm:text-lg text-slate-600 leading-relaxed">
             {lang === 'EN'
-              ? 'Internationally reputed for his clinical expertise, he explores the latest breakthroughs in dermatology and medical cosmetology while sharing his recent research insights.'
-              : 'জাতীয় ও আন্তর্জাতিক অঙ্গনে সুপরিচিত এই বিশেষজ্ঞ ক্লিনিকাল চর্মরোগ বিজ্ঞান ও মেডিকেল কসমেটোলজির আধুনিক অগ্রগতি এবং তার সাম্প্রতিক গবেষণার ফলাফলগুলো এখানে বিশ্লেষণ করেন।'}
+              ? 'Internationally reputed for his clinical expertise, he explores evidence-based advances in dermatology, venereology, and medical cosmetology while sharing educational guidance for patients.'
+              : 'জাতীয় ও আন্তর্জাতিক অঙ্গনে সুপরিচিত এই বিশেষজ্ঞ ক্লিনিকাল চর্মরোগ বিজ্ঞান ও মেডিকেল কসমেটোলজির আধুনিক অগ্রগতি এবং রোগীদের জন্য সচেতনতামূলক নির্দেশনা এখানে বিশ্লেষণ করেন।'}
           </p>
         </div>
 
@@ -1096,109 +1154,144 @@ const Journals = ({ lang }: { lang: Language }) => {
                     {lang === 'EN' ? article.category : article.bnCategory}
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span>{lang === 'EN' ? article.date : article.bnDate}</span>
+                  <time dateTime={article.datePublished}>
+                    {lang === 'EN' ? article.date : article.bnDate}
+                  </time>
                   <span aria-hidden="true">·</span>
                   <span>{lang === 'EN' ? article.readTime : article.bnReadTime}</span>
                 </div>
 
                 <h2 className="text-xl font-bold text-slate-900 mb-3 leading-snug">
-                  {lang === 'EN' ? article.title : article.bnTitle}
+                  <Link
+                    to={`/journals/${article.slug}`}
+                    className="hover:text-emerald-800 transition-colors"
+                  >
+                    {lang === 'EN' ? article.title : article.bnTitle}
+                  </Link>
                 </h2>
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                   {lang === 'EN' ? article.excerpt : article.bnExcerpt}
                 </p>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => setActiveArticle(article)}
-                  className="inline-flex items-center gap-2 text-emerald-800 font-semibold text-sm hover:text-emerald-950 transition-colors cursor-pointer"
+              <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between gap-3">
+                <Link
+                  to={`/journals/${article.slug}`}
+                  className="inline-flex items-center gap-2 text-emerald-800 font-semibold text-sm hover:text-emerald-950 transition-colors"
                 >
                   <BookOpen size={16} />
                   <span>{lang === 'EN' ? 'Read Publication' : 'প্রকাশনা পড়ুন'}</span>
                   <ArrowRight size={15} />
-                </button>
+                </Link>
               </div>
             </motion.article>
           ))}
         </div>
       </div>
+    </div>
+  );
+};
 
-      {/* Article Reader Modal */}
-      <AnimatePresence>
-        {activeArticle && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveArticle(null)}
-            className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 12 }}
-              transition={{ duration: 0.2, ease: SMOOTH_EASE }}
-              onClick={(e) => e.stopPropagation()}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="journal-modal-title"
-              className="bg-white rounded-3xl max-w-2xl w-full p-7 sm:p-10 shadow-xl border border-slate-200 max-h-[85vh] overflow-y-auto"
+const JournalArticlePage = ({ lang }: { lang: Language }) => {
+  const { slug } = useParams<{ slug: string }>();
+  const article = ARTICLES.find((a) => a.slug === slug);
+
+  if (!article) {
+    return <NotFound lang={lang} />;
+  }
+
+  return (
+    <div className={`pt-24 md:pt-28 pb-20 sm:pb-24 bg-slate-50 min-h-screen ${lang === 'BN' ? 'lang-bn' : ''}`}>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumb
+          items={[
+            { label: lang === 'EN' ? 'Medical Journals' : 'মেডিকেল জার্নাল', to: '/journals' },
+            { label: lang === 'EN' ? article.title : article.bnTitle },
+          ]}
+          lang={lang}
+        />
+
+        <article className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-6 sm:p-10 lg:p-12 shadow-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-medium mb-4">
+            <span className="text-emerald-800 font-semibold">
+              {lang === 'EN' ? article.category : article.bnCategory}
+            </span>
+            <span aria-hidden="true">·</span>
+            <time dateTime={article.datePublished}>
+              {lang === 'EN' ? article.date : article.bnDate}
+            </time>
+            <span aria-hidden="true">·</span>
+            <span>{lang === 'EN' ? article.readTime : article.bnReadTime}</span>
+          </div>
+
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-5 leading-tight tracking-tight">
+            {lang === 'EN' ? article.title : article.bnTitle}
+          </h1>
+
+          {/* Medical E-E-A-T Authorship & Clinical Review Metadata */}
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 mb-8 space-y-1.5 text-xs sm:text-sm text-slate-600">
+            <div>
+              <span className="font-semibold text-slate-800">
+                {lang === 'EN' ? 'Author: ' : 'লেখক: '}
+              </span>
+              <Link to="/about" className="text-emerald-800 hover:underline font-medium">
+                {lang === 'EN' ? article.author : article.bnAuthor}
+              </Link>
+            </div>
+            <div>
+              <span className="font-semibold text-slate-800">
+                {lang === 'EN' ? 'Medical Review: ' : 'ক্লিনিকাল পর্যালোচনা: '}
+              </span>
+              <span>{lang === 'EN' ? article.medicalReviewer : article.bnMedicalReviewer}</span>
+            </div>
+          </div>
+
+          <div className="space-y-5 text-slate-700 text-base sm:text-lg leading-relaxed">
+            {(lang === 'EN' ? article.content : article.bnContent).map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+
+          {/* Credible Clinical References */}
+          <section className="mt-10 pt-6 border-t border-slate-200">
+            <h2 className="text-sm font-bold text-slate-900 mb-3">
+              {lang === 'EN' ? 'Medical References & Clinical Guidelines' : 'চিকিৎসা তথ্যসূত্র ও গাইডলাইন'}
+            </h2>
+            <ul className="space-y-2 text-xs sm:text-sm text-slate-600">
+              {article.references.map((ref) => (
+                <li key={ref.url} className="flex items-start gap-2">
+                  <ExternalLink size={14} className="text-emerald-800 shrink-0 mt-1" />
+                  <a
+                    href={ref.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-emerald-800 underline underline-offset-2"
+                  >
+                    {ref.title} — {ref.source}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <Link
+              to="/journals"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-emerald-900 transition-colors"
             >
-              <div className="flex items-start justify-between gap-4 mb-6">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-medium">
-                  <span className="text-emerald-800 font-semibold">
-                    {lang === 'EN' ? activeArticle.category : activeArticle.bnCategory}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{lang === 'EN' ? activeArticle.date : activeArticle.bnDate}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{lang === 'EN' ? activeArticle.readTime : activeArticle.bnReadTime}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveArticle(null)}
-                  aria-label="Close publication reader"
-                  className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <h2
-                id="journal-modal-title"
-                className="text-2xl sm:text-3xl font-bold text-slate-900 mb-6 leading-tight"
-              >
-                {lang === 'EN' ? activeArticle.title : activeArticle.bnTitle}
-              </h2>
-
-              <div className="space-y-4 text-slate-700 text-base leading-relaxed">
-                {(lang === 'EN' ? activeArticle.content : activeArticle.bnContent).map(
-                  (paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  )
-                )}
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                <div className="text-xs text-slate-500">
-                  {lang === 'EN'
-                    ? 'Authored by Prof. Dr. Md. Shahidullah Sikder'
-                    : 'লেখক: অধ্যাপক ড. মো. শহীদুল্লাহ সিকদার'}
-                </div>
-                <Link
-                  to="/contact"
-                  onClick={() => setActiveArticle(null)}
-                  className="px-5 py-2.5 bg-emerald-900 text-white rounded-xl text-sm font-semibold hover:bg-emerald-800 transition-colors"
-                >
-                  {lang === 'EN' ? 'Book Consultation' : 'পরামর্শ নিন'}
-                </Link>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <ArrowLeft size={16} />
+              <span>{lang === 'EN' ? 'All Medical Journals' : 'সকল জার্নাল দেখুন'}</span>
+            </Link>
+            <Link
+              to="/contact"
+              className="px-5 py-2.5 bg-emerald-900 text-white rounded-xl text-sm font-semibold hover:bg-emerald-800 transition-colors inline-flex items-center gap-2"
+            >
+              <span>{lang === 'EN' ? 'Book Consultation' : 'পরামর্শ নিন'}</span>
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        </article>
+      </div>
     </div>
   );
 };
@@ -1218,6 +1311,7 @@ const Contact = ({ lang }: { lang: Language }) => {
   return (
     <div className={`pt-24 md:pt-28 pb-20 sm:pb-24 bg-white ${lang === 'BN' ? 'lang-bn' : ''}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumb items={[{ label: lang === 'EN' ? 'Contact & Chambers' : 'যোগাযোগ ও চেম্বার' }]} lang={lang} />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
           {/* Left Column: Chamber Locations */}
           <div className="lg:col-span-5 space-y-5 sm:space-y-6 min-w-0">
@@ -1285,7 +1379,9 @@ const Contact = ({ lang }: { lang: Language }) => {
               <div className="aspect-[16/10]">
                 <DoctorImage
                   driveId={DOCTOR_IMAGES.chamber}
-                  alt="Prof. Dr. Md. Shahidullah Sikder at his Dhanmondi chamber"
+                  alt="Prof. Dr. Md. Shahidullah Sikder consulting at his Dhanmondi chamber in Dhaka"
+                  width={1200}
+                  height={750}
                   className="w-full h-full object-cover object-center"
                 />
               </div>
@@ -1525,6 +1621,38 @@ const Contact = ({ lang }: { lang: Language }) => {
   );
 };
 
+// --- 404 Not Found Page ---
+
+const NotFound = ({ lang }: { lang: Language }) => (
+  <div className={`pt-28 pb-24 bg-white min-h-[70vh] flex items-center ${lang === 'BN' ? 'lang-bn' : ''}`}>
+    <div className="max-w-xl mx-auto px-4 sm:px-6 text-center space-y-5">
+      <div className="text-xs font-semibold text-emerald-800 uppercase tracking-wider">404</div>
+      <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        {lang === 'EN' ? 'Page Not Found' : 'পৃষ্ঠাটি খুঁজে পাওয়া যায়নি'}
+      </h1>
+      <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+        {lang === 'EN'
+          ? 'The page you requested may have moved or does not exist. Explore clinical services or chamber contact details below.'
+          : 'আপনি যে পৃষ্ঠাটি খুঁজছেন তা পাওয়া যায়নি। নিচে দেওয়া লিংক থেকে হোমপেজ বা চেম্বারের তথ্য দেখুন।'}
+      </p>
+      <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <Link
+          to="/"
+          className="px-6 py-3 bg-emerald-900 text-white rounded-xl font-semibold text-sm hover:bg-emerald-800 transition-colors"
+        >
+          {lang === 'EN' ? 'Back to Home' : 'হোমে ফিরে যান'}
+        </Link>
+        <Link
+          to="/contact"
+          className="px-6 py-3 bg-white text-slate-800 border border-slate-300 rounded-xl font-semibold text-sm hover:bg-slate-50 transition-colors"
+        >
+          {lang === 'EN' ? 'Chamber Contact' : 'চেম্বার ও যোগাযোগ'}
+        </Link>
+      </div>
+    </div>
+  </div>
+);
+
 // --- Main App Component ---
 
 const ScrollToTop = () => {
@@ -1535,6 +1663,20 @@ const ScrollToTop = () => {
   return null;
 };
 
+const HashCompatibilityRedirect = () => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash && hash.startsWith('#/')) {
+      const targetPath = hash.slice(1) || '/';
+      navigate(targetPath, { replace: true });
+    }
+  }, [navigate]);
+
+  return null;
+};
+
 const App: React.FC = () => {
   const [lang, setLang] = useState<Language>('EN');
 
@@ -1542,6 +1684,7 @@ const App: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <Router>
         <div className="min-h-screen overflow-x-hidden bg-white text-slate-900 flex flex-col selection:bg-emerald-100 selection:text-emerald-950">
+          <HashCompatibilityRedirect />
           <SEOHead lang={lang} />
           <ScrollToTop />
           <Navbar lang={lang} setLang={setLang} />
@@ -1551,7 +1694,9 @@ const App: React.FC = () => {
               <Route path="/about" element={<About lang={lang} />} />
               <Route path="/services" element={<Services lang={lang} />} />
               <Route path="/journals" element={<Journals lang={lang} />} />
+              <Route path="/journals/:slug" element={<JournalArticlePage lang={lang} />} />
               <Route path="/contact" element={<Contact lang={lang} />} />
+              <Route path="*" element={<NotFound lang={lang} />} />
             </Routes>
           </main>
           <Footer lang={lang} setLang={setLang} />
