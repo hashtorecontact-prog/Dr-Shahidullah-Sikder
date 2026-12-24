@@ -44,6 +44,8 @@ import {
   animate,
 } from 'motion/react';
 
+import { SpeedInsights } from '@vercel/speed-insights/react';
+
 import { Language } from './types';
 import {
   SERVICES,
@@ -1700,6 +1702,7 @@ const App: React.FC = () => {
             </Routes>
           </main>
           <Footer lang={lang} setLang={setLang} />
+          <SpeedInsights />
         </div>
       </Router>
     </MotionConfig>
